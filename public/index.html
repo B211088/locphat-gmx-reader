@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Locphat</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Màn hình nhập access key -->
+    <div class="key-screen" id="keyScreen">
+      <div class="key-box">
+        <h1>GMX READER</h1>
+        <p>Nhập access key để sử dụng</p>
+        <input
+          type="text"
+          id="keyInput"
+          placeholder="XXXX-XXXX-XXXX-XXXX"
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button id="keySubmitBtn" class="btn-primary">Vào</button>
+        <div class="key-error" id="keyError"></div>
+      </div>
+    </div>
+
+    <div class="app" id="mainApp" style="display: none">
+      <!-- Sidebar: list accounts -->
+      <aside class="sidebar">
+        <div class="sidebar-head">
+          <h1>Locphat</h1>
+          <span class="count" id="accountCount">0</span>
+        </div>
+
+        <div class="input-block">
+          <label for="accountInput"
+            >Nhập danh sách (maillam|password mỗi dòng)</label
+          >
+          <textarea
+            id="accountInput"
+            placeholder="maillam|passchinh&#10;maillam|passchinh"
+          ></textarea>
+          <button id="loadBtn" class="btn-primary">
+            <svg
+              viewBox="0 0 24 24"
+              width="14"
+              height="14"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+            Tải danh sách
+          </button>
+        </div>
+
+        <ul class="account-list" id="accountList"></ul>
+
+        <!-- History section -->
+        <div class="history-block" id="historyBlock" style="display: none">
+          <div class="history-head">
+            <span class="history-title">Đã xoá</span>
+            <span class="count" id="historyCount">0</span>
+            <button
+              id="clearHistoryBtn"
+              class="btn-text"
+              title="Xoá hết history"
+            >
+              Xoá hết
+            </button>
+          </div>
+          <ul class="history-list" id="historyList"></ul>
+        </div>
+      </aside>
+
+      <!-- Middle: mail list -->
+      <section class="mail-list-panel">
+        <div class="panel-head">
+          <h2 id="mailListTitle">Inbox</h2>
+          <div class="panel-actions">
+            <span id="mailStatus" class="status-text"></span>
+            <button id="refreshBtn" class="btn-icon" title="Refresh" disabled>
+              <svg
+                viewBox="0 0 24 24"
+                width="16"
+                height="16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <polyline points="23 4 23 10 17 10" />
+                <polyline points="1 20 1 14 7 14" />
+                <path
+                  d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <ul class="mail-list" id="mailList">
+          <li class="empty">Chọn 1 tài khoản ở bên trái để đọc mail</li>
+        </ul>
+      </section>
+
+      <!-- Right: mail content -->
+      <section class="mail-view">
+        <div class="panel-head">
+          <h2 id="mailSubject">Nội dung</h2>
+        </div>
+        <div class="mail-meta" id="mailMeta"></div>
+        <div class="mail-body" id="mailBody">
+          <p class="empty">Chọn 1 mail để xem nội dung</p>
+        </div>
+      </section>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

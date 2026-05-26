@@ -1,0 +1,18 @@
+{
+  "name": "locphat",
+  "version": "1.0.0",
+  "description": "Simple IMAP mail reader for GMX.com",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "express": "^4.19.2",
+    "imapflow": "^1.0.164",
+    "mailparser": "^3.7.1"
+  }
+}
