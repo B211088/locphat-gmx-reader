@@ -732,7 +732,7 @@
             <span class="tc-badge" id="keyCountBadge">0 keys</span>
           </div>
           <div class="tc-head-right">
-            <button class="btn-sm">
+            <button class="btn-sm" id="exportBtn">
               <svg
                 width="11"
                 height="11"
@@ -774,6 +774,7 @@
 
     <script>
       let adminPassword = null;
+      let currentKeys = [];
       const $ = (id) => document.getElementById(id);
 
       async function login() {
@@ -803,6 +804,33 @@
         if (e.key === "Enter") login();
       });
       $("refreshHeaderBtn").addEventListener("click", loadKeys);
+      $("exportBtn").addEventListener("click", exportKeys);
+
+      function exportKeys() {
+        if (!currentKeys || currentKeys.length === 0) {
+          showToast("Chưa có key để export");
+          return;
+        }
+        // Xuất đúng cấu trúc file keys.json
+        const data = { keys: currentKeys };
+        const json = JSON.stringify(data, null, 2);
+        const blob = new Blob([json], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+
+        const pad = (n) => String(n).padStart(2, "0");
+        const d = new Date();
+        const stamp = `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}-${pad(d.getHours())}${pad(d.getMinutes())}`;
+
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `keys-${stamp}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+
+        showToast(`Đã export ${currentKeys.length} key`);
+      }
 
       (async () => {
         try {
@@ -843,6 +871,7 @@
       }
 
       function renderKeys(keys) {
+        currentKeys = keys;
         const tbody = $("keysTbody");
         const now = Date.now();
         const total = keys.length;
